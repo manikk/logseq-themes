@@ -1,0 +1,20 @@
+{
+  "name": "logseq-atkinson-themes",
+  "version": "1.0.0",
+  "description": "Six quiet themes set in Atkinson Hyperlegible: three light, three dark",
+  "author": "manikk",
+  "repository": { "type": "git", "url": "git+https://github.com/manikk/logseq-themes.git" },
+  "logseq": {
+    "id": "manikk-atkinson-themes",
+    "title": "Atkinson collection",
+    "icon": "./icon.svg",
+    "themes": [
+      { "name": "Lumen Paper", "url": "./themes/lumen-paper.css", "mode": "light", "description": "Warm paper, amber" },
+      { "name": "Sage Grove", "url": "./themes/sage-grove.css", "mode": "light", "description": "Soft green" },
+      { "name": "Dawn Rose", "url": "./themes/dawn-rose.css", "mode": "light", "description": "Blush, raspberry" },
+      { "name": "Inkwell", "url": "./themes/inkwell.css", "mode": "dark", "description": "Deep navy, sky blue" },
+      { "name": "Ember Night", "url": "./themes/ember-night.css", "mode": "dark", "description": "Warm charcoal, orange" },
+      { "name": "Nordfjord", "url": "./themes/nordfjord.css", "mode": "dark", "description": "Cool slate, frost cyan" }
+    ]
+  }
+}

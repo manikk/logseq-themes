@@ -1,0 +1,248 @@
+/* ---------- Settings: tweak these ---------- */
+:root {
+  --t-reading-width: 760px;   /* max line length (wide mode still widens the page) */
+  --t-heading-font: inherit;  /* e.g. Georgia, serif for Wikipedia-style H1/H2 */
+  --t-content-size: 15px;     /* note text */
+  --t-text-font: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --t-mono-font: "Atkinson Hyperlegible Mono", "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* ---------- Logseq variables ---------- */
+html[data-theme][data-theme][data-theme],
+html[data-theme][data-theme][data-theme] :is(body, .light-theme, .white-theme, .dark-theme) {
+  --ls-main-content-max-width: calc(var(--t-reading-width) + 50px);  /* 50px: bullets and padding */
+  --ls-page-title-size: 1.75em;
+  --ls-border-radius-low: 4px;
+  --ls-border-radius-medium: 6px;
+
+  /* Surfaces */
+  --ls-primary-background-color: var(--t-bg);
+  --ls-secondary-background-color: var(--t-surface);
+  --ls-tertiary-background-color: var(--lx-gray-03);
+  --ls-quaternary-background-color: var(--lx-gray-04);
+  --ls-slide-background-color: var(--t-bg);
+  --ls-table-tr-even-background-color: var(--lx-gray-03);
+  --ls-block-properties-background-color: var(--lx-gray-03);
+  --ls-page-properties-background-color: var(--lx-gray-03);
+  --ls-a-chosen-bg: var(--lx-gray-04);
+  --ls-menu-hover-color: var(--lx-gray-04);
+  --ls-right-sidebar-topbar-color: var(--t-surface);
+
+  /* Text and icons */
+  --ls-primary-text-color: var(--t-text);
+  --ls-secondary-text-color: var(--t-muted);
+  --ls-title-text-color: var(--t-text);
+  --ls-left-sidebar-text-color: var(--t-text);
+  --ls-icon-color: var(--t-muted);
+  --ls-search-icon-color: var(--t-muted);
+  --ls-search-icon-hover-color: var(--t-text);
+  --ls-header-button-background: var(--t-muted);
+
+  /* Links, tags */
+  --ls-link-text-color: var(--t-link);
+  --ls-link-text-hover-color: var(--lx-accent-12);
+  --ls-link-ref-text-color: var(--t-link);
+  --ls-link-ref-text-hover-color: var(--lx-accent-12);
+  --ls-block-ref-link-text-color: color-mix(in srgb, var(--t-accent) 45%, var(--t-border));
+  --ls-tag-text-color: var(--t-link);
+  --ls-tag-text-hover-color: var(--lx-accent-12);
+  --ls-tag-text-opacity: 1;
+  --ls-active-primary-color: var(--t-accent);
+  --ls-active-secondary-color: var(--lx-accent-10);
+
+  /* Lines, bullets */
+  --ls-border-color: var(--t-border);
+  --ls-secondary-border-color: var(--t-border);
+  --ls-tertiary-border-color: color-mix(in srgb, var(--t-border) 60%, transparent);
+  --ls-guideline-color: var(--lx-gray-05-alpha);
+  --ls-block-bullet-color: var(--t-muted);
+  --ls-block-bullet-border-color: var(--lx-gray-06-alpha);
+
+  /* Selection, focus */
+  --ls-selection-background-color: color-mix(in srgb, var(--t-accent) 26%, transparent);
+  --ls-selection-text-color: var(--t-text);
+  --ls-block-highlight-color: color-mix(in srgb, var(--t-accent) 14%, transparent);
+  --ls-focus-ring-color: color-mix(in srgb, var(--t-accent) 55%, transparent);
+
+  /* Content */
+  --ls-page-checkbox-color: var(--lx-gray-08);
+  --ls-page-checkbox-border-color: var(--lx-gray-08);
+  --ls-page-blockquote-color: color-mix(in srgb, var(--t-text) 80%, var(--t-muted));
+  --ls-page-blockquote-bg-color: transparent;
+  --ls-page-blockquote-border-color: color-mix(in srgb, var(--t-accent) 55%, var(--t-border));
+  --ls-page-mark-color: var(--t-text);
+  --ls-page-mark-bg-color: var(--t-mark);
+  --ls-page-inline-code-color: var(--t-text);
+  --ls-page-inline-code-bg-color: var(--lx-gray-03);
+  --ls-cloze-text-color: var(--t-link);
+
+  /* Scrollbars, status */
+  --ls-scrollbar-foreground-color: color-mix(in srgb, var(--t-muted) 40%, transparent);
+  --ls-scrollbar-background-color: transparent;
+  --ls-scrollbar-thumb-hover-color: color-mix(in srgb, var(--t-muted) 65%, transparent);
+  --ls-error-text-color: var(--t-red);
+  --ls-error-background-color: color-mix(in srgb, var(--t-red) 14%, transparent);
+  --ls-warning-text-color: var(--t-yellow);
+  --ls-warning-background-color: color-mix(in srgb, var(--t-yellow) 16%, transparent);
+  --ls-success-text-color: var(--t-green);
+  --ls-success-background-color: color-mix(in srgb, var(--t-green) 14%, transparent);
+}
+html[data-theme][data-theme], html[data-theme][data-theme] body {
+  background-color: var(--t-bg);
+  color: var(--t-text);
+}
+:root { accent-color: var(--t-accent); caret-color: var(--t-accent); }
+
+/* ---------- Fonts: Inter for the interface, Atkinson for notes ----------
+   Logseq's own serif and mono choices (page menu) still win. */
+html:not([data-font="serif"], [data-font="mono"]) :is(.ls-block, .ls-page-title, h1.title, .journal-title, .block-editor textarea) {
+  font-family: var(--t-text-font);
+}
+#main-content-container .ls-block, .sidebar-item .ls-block { font-size: var(--t-content-size); }
+.ls-block .ls-block { font-size: inherit !important; }
+#main-content-container :is(.block-content, .block-editor textarea), .sidebar-item :is(.block-content, .block-editor textarea) { line-height: 1.6; }
+html :is(:not(pre) > code, pre, pre code, kbd, .CodeMirror, .CodeMirror pre, .extensions__code-calc-output-line) {
+  font-family: var(--t-mono-font);
+}
+
+/* ---------- Sidebars ---------- */
+.left-sidebar-inner.as-container, .left-sidebar-inner { border-right-color: var(--t-border) !important; }
+.left-sidebar-inner :is(a.item, .bd ul li > a:first-of-type, .nav-content-item li a) { border-radius: 4px; }
+.left-sidebar-inner a.item.active {
+  background-color: color-mix(in srgb, var(--t-accent) 14%, transparent);
+  color: var(--t-link);
+  font-weight: 500;
+}
+.left-sidebar-inner a.item.active .ui__icon { opacity: 1; }
+.cp__right-sidebar { border-left: 1px solid var(--t-border); }
+.cp__right-sidebar.closed { border-left: 0; }
+html[data-theme] .cp__right-sidebar .sidebar-item { background: var(--t-bg); }
+html[data-theme] .cp__right-sidebar .sidebar-item.item-type-block .sidebar-item-header { background: var(--lx-gray-03); }
+
+/* ---------- Headings: Wikipedia-style scale, section rule under H1/H2 ---------- */
+:is(h1.title, .ls-page-title, .journal-title) { font-weight: 600; line-height: 1.2; }
+.ls-block :is(h1, h2, h3, h4, h5, h6) { line-height: 1.3; letter-spacing: 0; color: var(--t-text); }
+.ls-block :is(h1, h2) { font-family: var(--t-heading-font); font-weight: 400; }
+.ls-block :is(h3, h4, h5, h6) { font-weight: 700; }
+.ls-block h1 { font-size: 1.8em; }
+.ls-block h2 { font-size: 1.5em; }
+.ls-block h3 { font-size: 1.2em; }
+.ls-block h4 { font-size: 1.05em; }
+.ls-block h5 { font-size: 1em; }
+.ls-block h6 { font-size: .95em; color: var(--t-muted); }
+.ls-block :is(h1, h2):not(.title) {
+  padding-bottom: .15em;
+  border-bottom: 1px solid var(--lx-gray-06-alpha);
+}
+
+/* ---------- Scrollbars ---------- */
+html[data-theme] { scrollbar-color: var(--ls-scrollbar-foreground-color) transparent; }
+html[data-theme] ::-webkit-scrollbar { background-color: transparent; }
+html[data-theme] ::-webkit-scrollbar-thumb { background-color: var(--ls-scrollbar-foreground-color); border-radius: 4px; }
+
+/* ---------- Links, quotes, inline code, highlights ---------- */
+.external-link { border-bottom-color: color-mix(in srgb, currentColor 35%, transparent); }
+.external-link:hover { border-bottom-color: currentColor; }
+:is(.page-ref, a.tag):hover {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--t-accent) 50%, transparent);
+  text-underline-offset: 3px;
+}
+a.tag { opacity: 1; }
+html[data-theme] .page-reference .bracket { color: var(--t-muted); opacity: .7; }
+.ls-block blockquote, .ls-block .block-content-or-editor-wrap[data-node-type="quote"] { border-left-width: 3px; font-size: 1em; }
+html[data-theme] :not(pre) > code {
+  background-color: var(--lx-gray-03);
+  color: var(--t-text);
+  box-shadow: inset 0 0 0 1px var(--lx-gray-04-alpha);
+}
+html[data-theme] mark > code { background: transparent !important; color: inherit !important; box-shadow: none; }
+:is(.done, .canceled, .cancelled) { text-decoration-color: var(--t-muted); }
+.ls-block img { border-radius: 6px; }
+
+/* ---------- Tasks and priorities ---------- */
+.ls-block .priority, .ls-block a.priority { color: var(--t-orange); opacity: 1; }
+.ls-block .block-marker { color: var(--t-muted); font-size: .82em; font-weight: 600; opacity: 1; }
+:is(.form-checkbox:checked, .ui__checkbox[data-state="checked"]) {
+  background-color: var(--t-accent) !important;
+  border-color: var(--t-accent) !important;
+}
+.ui__checkbox[data-state="checked"] { color: var(--t-accent-fg) !important; }
+
+html[data-theme] .ls-icon-InProgress50.ls-icon-InProgress50 { color: var(--t-yellow); }
+html[data-theme] .ls-icon-InReview.ls-icon-InReview { color: var(--t-blue); }
+html[data-theme] .ls-icon-Done.ls-icon-Done { color: var(--t-green); }
+
+/* ---------- Tables ---------- */
+.ls-block table { font-size: .95em; }
+.ls-block :is(.table-auto, .classic-table, .query-table, .markdown-table) :is(th, td) { border-color: var(--t-border); }
+.ls-block :is(.table-auto, .classic-table, .query-table, .markdown-table) th {
+  background-color: var(--lx-gray-03);
+  font-weight: 600;
+}
+
+/* ---------- Bullets ---------- */
+html[data-theme] .bullet-container .bullet { background-color: color-mix(in srgb, var(--t-muted) 75%, var(--t-bg)); }
+/* The bullet being edited takes the accent; folded ones keep Logseq's grey ring */
+.ls-block:has(> .block-main-container .editor-wrapper) > .block-main-container .bullet-container .bullet {
+  background-color: var(--t-accent) !important;
+}
+
+/* ---------- Code blocks ---------- */
+html[data-theme] .CodeMirror.CodeMirror {
+  background: var(--lx-gray-03);
+  color: var(--t-text);
+  border: 1px solid var(--t-border);
+  border-radius: 6px;
+  text-shadow: none;
+  box-shadow: none;
+}
+html[data-theme] .CodeMirror .CodeMirror-gutters { background: transparent; border-right: 1px solid var(--t-border); }
+html[data-theme] .CodeMirror .CodeMirror-linenumber { color: var(--t-muted); text-shadow: none; }
+html[data-theme] .CodeMirror .CodeMirror-cursor { border-left-color: var(--t-accent); }
+html[data-theme] .CodeMirror :is(.CodeMirror-selected, .CodeMirror-line::selection, .CodeMirror-line > span::selection) {
+  background: var(--ls-selection-background-color);
+}
+html[data-theme] .CodeMirror .CodeMirror-activeline-background { background: var(--lx-gray-03-alpha); }
+html[data-theme] .CodeMirror .CodeMirror-matchingbracket { color: var(--t-accent); text-decoration: underline; }
+.extensions__code .extensions__code-lang { background: transparent; color: var(--t-muted); }
+
+html[data-theme] .CodeMirror .cm-comment { color: var(--t-muted); font-style: italic; }
+html[data-theme] .CodeMirror .cm-keyword { color: var(--t-purple); }
+html[data-theme] .CodeMirror :is(.cm-string, .cm-string-2) { color: var(--t-green); }
+html[data-theme] .CodeMirror :is(.cm-number, .cm-atom) { color: var(--t-orange); }
+html[data-theme] .CodeMirror .cm-def { color: var(--t-blue); }
+html[data-theme] .CodeMirror :is(.cm-variable, .cm-operator, .cm-punctuation) { color: var(--t-text); }
+html[data-theme] .CodeMirror :is(.cm-variable-2, .cm-property, .cm-attribute) { color: var(--t-cyan); }
+html[data-theme] .CodeMirror :is(.cm-variable-3, .cm-type, .cm-builtin, .cm-qualifier) { color: var(--t-yellow); }
+html[data-theme] .CodeMirror .cm-tag { color: var(--t-red); }
+html[data-theme] .CodeMirror .cm-meta { color: var(--t-pink); }
+html[data-theme] .CodeMirror .cm-link { color: var(--t-link); }
+html[data-theme] .CodeMirror .cm-error { color: var(--t-red); }
+
+html[data-theme] .hljs { background: transparent; color: var(--t-text); }
+html[data-theme] :is(.hljs-comment, .hljs-quote, .hljs-meta) { color: var(--t-muted); }
+html[data-theme] :is(.hljs-keyword, .hljs-selector-tag, .hljs-literal) { color: var(--t-purple); }
+html[data-theme] :is(.hljs-string, .hljs-addition) { color: var(--t-green); }
+html[data-theme] :is(.hljs-number, .hljs-symbol) { color: var(--t-orange); }
+html[data-theme] :is(.hljs-title, .hljs-section, .hljs-name) { color: var(--t-blue); }
+html[data-theme] :is(.hljs-attribute, .hljs-variable, .hljs-built_in, .hljs-type) { color: var(--t-cyan); }
+html[data-theme] .hljs-deletion { color: var(--t-red); }
+
+/* ---------- Menus, dialogs, tooltips ---------- */
+:is(.ui__dialog-content, .ui__modal-panel, .ui__popover-content, .ui__dropdown-menu-content, .menu-links-wrapper) {
+  border-color: var(--t-border);
+  box-shadow: 0 10px 32px var(--t-shadow);
+}
+:is(.ui__tooltip-content, .tippy-tooltip:not([data-theme])) { border-radius: 7px; }
+:is(button, a):focus-visible { outline-color: var(--ls-focus-ring-color); }
+
+/* ---------- Print / PDF export ---------- */
+@media print {
+  html[data-theme][data-theme][data-theme], html[data-theme][data-theme][data-theme] body {
+    --t-bg: #ffffff; --t-text: #111111; --t-muted: #555555; --t-border: #cccccc;
+    --lx-gray-01: #ffffff; --lx-gray-12: #111111;
+  }
+  .ls-block :is(h1, h2) { break-after: avoid; }
+  .ls-block :is(pre, blockquote, table) { break-inside: avoid; }
+}
